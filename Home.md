@@ -19,12 +19,9 @@ RPVoiceChat is a proximity voice chat mod for Vintage Story that allows players 
 
 1. **[Installation](Installation)** - Get RPVoiceChat up and running
 2. **[User Guide](User-Guide)** - Learn how to use voice chat effectively
-3. **[Server Administration](Server-Administration)** - Set up and manage servers
+3. **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 
 ## Documentation Sections
-
-### For everyone
-- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 
 ### For Server Administrators
 - **[Server Administration](Server-Administration)** - Server setup and management
