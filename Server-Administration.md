@@ -1,0 +1,446 @@
+# Server Administration
+
+This page documents all available server configurations for RPVoiceChat. The configuration file is located in the `ModConfig` folder at the same level as the `Mods` folder. The file is called `rpvoicechat-server.json`.
+
+## Table of Contents
+
+- [Network Settings](#network-settings)
+- [Features](#features)
+- [Audio Performance Settings](#audio-performance-settings)
+- [Codec Settings](#codec-settings)
+- [Communication Systems](#communication-systems)
+- [Sound Emitting Objects Range](#sound-emitting-objects-range)
+
+## Network Settings
+
+### `ServerPort`
+
+**Type:** `int`  
+**Default Value:** `52525`  
+**Description:** Port used for voice communication networking. Make sure this port is open in your firewall and configured for port forwarding if necessary.
+
+**Example:**
+```json
+{
+  "ServerPort": 52525
+}
+```
+
+### `ServerIP`
+
+**Type:** `string` (nullable)  
+**Default Value:** `null`  
+**Description:** IP address for clients to connect to. Leave this value as `null` for normal use. Only set an IP address if you are playing through LAN, in which case use your private network address (e.g., `"192.168.1.100"`).
+
+**Example:**
+```json
+{
+  "ServerIP": null
+}
+```
+
+**For LAN network:**
+```json
+{
+  "ServerIP": "192.168.1.100"
+}
+```
+
+### `UseCustomNetworkServers`
+
+**Type:** `bool`  
+**Default Value:** `false`  
+**Description:** Can be used to enable UDP and CustomTCP transports. As of v2.3.4, NativeTCP is unaffected by lag so there is little to no benefits from running custom servers. It is recommended to leave this value as `false`.
+
+**Example:**
+```json
+{
+  "UseCustomNetworkServers": false
+}
+```
+
+### `ManualPortForwarding`
+
+**Type:** `bool`  
+**Default Value:** `false`  
+**Description:** Determines whether the mod should skip port forwarding with UPnP and assume that ports are open. **Setting this to true means that you take full responsibility for opening ports and if they are not open, the mod will work incorrectly.**
+
+**Example:**
+```json
+{
+  "ManualPortForwarding": false
+}
+```
+
+### `MaxConnectionAttempts`
+
+**Type:** `int`  
+**Default Value:** `5`  
+**Description:** Maximum number of connection attempts a client can make before giving up.
+
+**Example:**
+```json
+{
+  "MaxConnectionAttempts": 5
+}
+```
+
+## Features
+
+### `AdditionalContent`
+
+**Type:** `bool`  
+**Default Value:** `true`  
+**Description:** Enables or disables additional modded content (bells, horns, etc.). If disabled, only basic voice chat features are available.
+
+**Example:**
+```json
+{
+  "AdditionalContent": true
+}
+```
+
+### `TelegraphContent`
+
+**Type:** `bool`  
+**Default Value:** `true`  
+**Description:** Enables or disables the telegraph system. If disabled, telegraph keys, wires, insulators, and printers will not be available.
+
+**Example:**
+```json
+{
+  "TelegraphContent": true
+}
+```
+
+## Audio Performance Settings
+
+### `MaxAudioGain`
+
+**Type:** `float`  
+**Default Value:** `2.0`  
+**Valid Range:** `0.1` to `10.0`  
+**Description:** Maximum audio gain applied to audio signals. Higher values increase the maximum volume but may cause distortion. Values that are too high can damage players' ears.
+
+**Example:**
+```json
+{
+  "MaxAudioGain": 2.0
+}
+```
+
+### `MaxVolumeLimit`
+
+**Type:** `float`  
+**Default Value:** `0.8`  
+**Valid Range:** `0.1` to `1.0`  
+**Description:** Maximum volume limit for all sounds. This value helps protect players from overly loud sounds. A value of `1.0` means no limitation, while `0.8` limits volume to 80% of maximum.
+
+**Example:**
+```json
+{
+  "MaxVolumeLimit": 0.8
+}
+```
+
+## Codec Settings
+
+### `NormalBitrate`
+
+**Type:** `int` (in bits per second)  
+**Default Value:** `40960` (40 kbps)  
+**Valid Range:** `8192` (8 kbps) to `131072` (128 kbps)  
+**Description:** Bitrate used for normal voice communication. Higher bitrates improve audio quality but increase bandwidth usage. The bitrate is specified in bits per second (multiply by 1024 to get kilobits per second).
+
+**Example:**
+```json
+{
+  "NormalBitrate": 40960
+}
+```
+
+**Note:** `40960` = 40 kbps, `8192` = 8 kbps, `131072` = 128 kbps
+
+### `BroadcastBitrate`
+
+**Type:** `int` (in bits per second)  
+**Default Value:** `16384` (16 kbps)  
+**Valid Range:** `4096` (4 kbps) to `65536` (64 kbps)  
+**Description:** Bitrate used for broadcast transmissions. Generally lower than normal bitrate to save bandwidth when broadcasting to multiple players.
+
+**Example:**
+```json
+{
+  "BroadcastBitrate": 16384
+}
+```
+
+**Note:** `16384` = 16 kbps, `4096` = 4 kbps, `65536` = 64 kbps
+
+## Communication Systems
+
+### `TelegraphMaxConnectionDistance`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `20`  
+**Valid Range:** `5` to `100`  
+**Description:** Maximum distance in blocks between two telegraph nodes for them to be connected. Increasing this value allows connections over longer distances.
+
+**Example:**
+```json
+{
+  "TelegraphMaxConnectionDistance": 20
+}
+```
+
+### `TelegraphMaxConnectionsPerNode`
+
+**Type:** `int`  
+**Default Value:** `4`  
+**Valid Range:** `1` to `10`  
+**Description:** Maximum number of connections a telegraph node can have. This limits network complexity and helps maintain performance.
+
+**Example:**
+```json
+{
+  "TelegraphMaxConnectionsPerNode": 4
+}
+```
+
+### `TelegraphMaxMessageLength`
+
+**Type:** `int` (in characters)  
+**Default Value:** `100`  
+**Valid Range:** `10` to `1000`  
+**Description:** Maximum length of a telegraph message in characters. Longer messages are automatically truncated.
+
+**Example:**
+```json
+{
+  "TelegraphMaxMessageLength": 100
+}
+```
+
+### `TelegraphMinDelayBetweenKeysMs`
+
+**Type:** `int` (in milliseconds)  
+**Default Value:** `200`  
+**Description:** Minimum delay between two telegraph key presses in milliseconds. This delay prevents spam and allows better message readability.
+
+**Example:**
+```json
+{
+  "TelegraphMinDelayBetweenKeysMs": 200
+}
+```
+
+### `TelegraphGenuineMorseCharacters`
+
+**Type:** `bool`  
+**Default Value:** `false`  
+**Description:** Enables "hardcore morse mode" for the telegraph system. When enabled, Latin characters are still used for sending and receiving on the network, but the GUI and printed messages display only morse code characters (`.` and `-`) instead of letters. This adds a level of realism and difficulty to the telegraph system.
+
+**Example:**
+```json
+{
+  "TelegraphGenuineMorseCharacters": false
+}
+```
+
+**Note:** In this mode, players need to know morse code to decode displayed messages, even though sending/receiving still uses Latin characters.
+
+### `TelegraphMessageDeletionDelaySeconds`
+
+**Type:** `int` (in seconds)  
+**Default Value:** `10`  
+**Valid Range:** `1` to `300`  
+**Description:** Delay in seconds before a received telegraph message is automatically deleted. If a printer is connected, the message will be printed before deletion.
+
+**Example:**
+```json
+{
+  "TelegraphMessageDeletionDelaySeconds": 10
+}
+```
+
+### `BellRingCooldownSeconds`
+
+**Type:** `double` (in seconds)  
+**Default Value:** `1.5`  
+**Valid Range:** `0.1` to `10.0`  
+**Description:** Cooldown time in seconds between two bell rings. This prevents spam ringing and adds realism to the system.
+
+**Example:**
+```json
+{
+  "BellRingCooldownSeconds": 1.5
+}
+```
+
+## Sound Emitting Objects Range
+
+These settings control the audible distance of each type of sound-emitting object in the mod. Distances are in blocks and all values must be between `1` and `1000`.
+
+### `HandbellAudibleDistance`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `16`  
+**Valid Range:** `1` to `1000`  
+**Description:** Maximum audible distance of a handbell in blocks.
+
+**Example:**
+```json
+{
+  "HandbellAudibleDistance": 16
+}
+```
+
+### `CallbellAudibleDistance`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `16`  
+**Valid Range:** `1` to `1000`  
+**Description:** Maximum audible distance of a callbell in blocks.
+
+**Example:**
+```json
+{
+  "CallbellAudibleDistance": 16
+}
+```
+
+### `RoyalhornAudibleDistance`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `72`  
+**Valid Range:** `1` to `1000`  
+**Description:** Maximum audible distance of a royal horn in blocks.
+
+**Example:**
+```json
+{
+  "RoyalhornAudibleDistance": 72
+}
+```
+
+### `WarhornAudibleDistance`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `128`  
+**Valid Range:** `1` to `1000`  
+**Description:** Maximum audible distance of a warhorn in blocks.
+
+**Example:**
+```json
+{
+  "WarhornAudibleDistance": 128
+}
+```
+
+### `CarillonbellAudibleDistance`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `256`  
+**Valid Range:** `1` to `1000`  
+**Description:** Maximum audible distance of a carillon bell in blocks.
+
+**Example:**
+```json
+{
+  "CarillonbellAudibleDistance": 256
+}
+```
+
+### `ChurchbellAudibleDistance`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `832`  
+**Valid Range:** `1` to `1000`  
+**Description:** Maximum audible distance of a church bell in blocks. This is the largest range of all sound-emitting objects.
+
+**Example:**
+```json
+{
+  "ChurchbellAudibleDistance": 832
+}
+```
+
+### `MegaphoneAudibleDistance`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `125`  
+**Valid Range:** `1` to `1000`  
+**Description:** Maximum audible distance of a megaphone in blocks.
+
+**Example:**
+```json
+{
+  "MegaphoneAudibleDistance": 125
+}
+```
+
+## Complete Configuration Example
+
+Here is an example of a complete `rpvoicechat-server.json` file with all default values:
+
+```json
+{
+  "ServerPort": 52525,
+  "ServerIP": null,
+  "UseCustomNetworkServers": false,
+  "ManualPortForwarding": false,
+  "MaxConnectionAttempts": 5,
+  "AdditionalContent": true,
+  "TelegraphContent": true,
+  "MaxAudioGain": 2.0,
+  "MaxVolumeLimit": 0.8,
+  "NormalBitrate": 40960,
+  "BroadcastBitrate": 16384,
+  "TelegraphMaxConnectionDistance": 20,
+  "TelegraphMaxConnectionsPerNode": 4,
+  "TelegraphMaxMessageLength": 100,
+  "TelegraphMinDelayBetweenKeysMs": 200,
+  "BellRingCooldownSeconds": 1.5,
+  "TelegraphGenuineMorseCharacters": false,
+  "TelegraphMessageDeletionDelaySeconds": 10,
+  "HandbellAudibleDistance": 16,
+  "CallbellAudibleDistance": 16,
+  "RoyalhornAudibleDistance": 72,
+  "WarhornAudibleDistance": 128,
+  "CarillonbellAudibleDistance": 256,
+  "ChurchbellAudibleDistance": 832,
+  "MegaphoneAudibleDistance": 125
+}
+```
+
+## Configuration Validation
+
+The mod automatically validates all configuration values on startup. If a value is outside its valid range, it will be automatically reset to its default value and a warning will be logged in the server logs.
+
+## Important Notes
+
+- **Configuration Changes**: After modifying the `rpvoicechat-server.json` file, you must restart the server for changes to take effect.
+
+- **Port Forwarding**: If you are using a dedicated server, make sure the port defined in `ServerPort` is open in your firewall and configured for port forwarding on your router.
+
+- **Performance**: Bitrate settings (`NormalBitrate` and `BroadcastBitrate`) directly affect bandwidth usage. Higher values improve quality but increase bandwidth consumption.
+
+- **Hardcore Morse Mode**: The `TelegraphGenuineMorseCharacters` setting adds a level of realism to the telegraph system but can make communication more difficult for players who don't know morse code.
+
+## In-Game Configuration Commands
+
+In addition to configurations in the JSON file, you can use the `/rpvc [command]` command to access world-specific settings:
+
+- `/rpvc shout [distance]` - Sets shout distance in blocks (default: 25)
+- `/rpvc talk [distance]` - Sets talk distance in blocks (default: 15)
+- `/rpvc whisper [distance]` - Sets whisper distance in blocks (default: 5)
+- `/rpvc reset` - Resets audio distances to default settings
+- `/rpvc info` - Displays current audio distances and states of toggles
+- `/rpvc forcenametags [true/false]` - Forces name tag rendering (default: true)
+- `/rpvc encodeaudio [true/false]` - Enables/disables audio encoding (default: true). **Warning:** Disabling this will drastically increase bandwidth usage.
+- `/rpvc hearspectators [true/false]` - Whether players that aren't in spectator gamemode will be able to hear spectators talking (default: true)
+- `/rpvc wtw [value]` - Sets the weighting applied on wall thickness calculation for muffling. Values below 1 will increase muffling effect, values above 1 will reduce it (default: 2)
+
+---
+
+_For any questions or issues, please check the [Troubleshooting](Troubleshooting) page or create an issue on [GitHub](https://github.com/Ridderrasmus/RPVoiceChat/issues)._
