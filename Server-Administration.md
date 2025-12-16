@@ -439,7 +439,9 @@ In addition to configurations in the JSON file, you can use the `/rpvc [command]
 - `/rpvc forcenametags [true/false]` - Forces name tag rendering (default: true)
 - `/rpvc encodeaudio [true/false]` - Enables/disables audio encoding (default: true). **Warning:** Disabling this will drastically increase bandwidth usage.
 - `/rpvc hearspectators [true/false]` - Whether players that aren't in spectator gamemode will be able to hear spectators talking (default: true)
-- `/rpvc wtw [value]` - Sets the weighting applied on wall thickness calculation for muffling. Values below 1 will increase muffling effect, values above 1 will reduce it (default: 2)
+- `voiceban [player]` - Bans a player from voice chat. Banned players cannot be heard by anyone.
+- `voiceunban [player]` - Unbans a player from voice chat.
+- `voicebanlist` - Lists all players currently voice banned.
 
 ---
 
