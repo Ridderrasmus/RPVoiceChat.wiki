@@ -63,6 +63,49 @@ Before diving into specific issues, try these quick fixes:
    - Ensure your microphone works in other applications
    - Test in Windows/macOS/Linux sound settings
 
+### MacOS Microphone Access Issues
+
+**Symptoms**: Microphone doesn't work on macOS, or you get errors when trying to use voice chat.
+
+**Cause**: macOS requires explicit microphone permissions. If Vintage Story doesn't have these permissions, the microphone cannot be accessed.
+
+**Solutions**:
+
+#### Solution 1: Grant Permissions Manually
+
+1. Open **System Settings** (Apple menu → System Settings)
+2. Go to **Privacy & Security**
+3. Select **Microphone** from the list
+4. Enable the toggle for **Vintage Story**
+
+If Vintage Story doesn't appear in the list, you may need to launch the game at least once and attempt to use the microphone.
+
+#### Solution 2: Launch via Terminal (Workaround)
+
+If Solution 1 doesn't work, you can launch the game through Terminal, which already has microphone permissions:
+
+1. **Right-click** on the Vintage Story application
+2. Select **Show Package Contents**
+3. Navigate to the game files
+4. Find the Terminal command (looks like a terminal icon, may be named "Vintagestory")
+5. **Run the Terminal command** to launch the game
+6. When macOS asks for microphone permission for Terminal, click **Allow**
+7. The game will inherit Terminal's microphone permissions
+
+**Note**: You may need to check your desktop for the permission popup, as it might not appear in front of the game window.
+
+#### Why This Happens
+
+macOS requires applications to request microphone access explicitly. Since RPVoiceChat is a mod and cannot modify Vintage Story's `Info.plist` file (which would contain the `NSMicrophoneUsageDescription` key), the permission request may not be triggered automatically.
+
+Launching through Terminal works because Terminal already has microphone permissions, and child processes inherit these permissions.
+
+### Additional Notes
+
+- This workaround should continue to work with future mod updates until Apple changes how permissions work
+- You can create a shortcut to the Terminal command for easier access
+- If you previously denied microphone access, you'll need to reset it in System Settings
+
 ## Audio Quality Issues
 
 ### Distorted Audio
