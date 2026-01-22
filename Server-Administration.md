@@ -1,6 +1,6 @@
 # Server Administration
 
-This page documents all available server configurations for RPVoiceChat. The configuration file is located in the `ModConfig` folder at the same level as the `Mods` folder. The file is called `rpvoicechat-server.json`.
+This page documents all available server configurations for RPVoiceChat. The configuration file is located in the `ModConfig/RPVoiceChat`. The file is called `rpvoicechat-server.json`.
 
 ## Table of Contents
 
