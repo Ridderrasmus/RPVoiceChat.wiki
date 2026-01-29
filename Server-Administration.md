@@ -431,17 +431,33 @@ The mod automatically validates all configuration values on startup. If a value 
 
 In addition to configurations in the JSON file, you can use the `/rpvc [command]` command to access world-specific settings:
 
-- `/rpvc shout [distance]` - Sets shout distance in blocks (default: 25)
-- `/rpvc talk [distance]` - Sets talk distance in blocks (default: 15)
-- `/rpvc whisper [distance]` - Sets whisper distance in blocks (default: 5)
-- `/rpvc reset` - Resets audio distances to default settings
-- `/rpvc info` - Displays current audio distances and states of toggles
-- `/rpvc forcenametags [true/false]` - Forces name tag rendering (default: true)
-- `/rpvc encodeaudio [true/false]` - Enables/disables audio encoding (default: true). **Warning:** Disabling this will drastically increase bandwidth usage.
-- `/rpvc hearspectators [true/false]` - Whether players that aren't in spectator gamemode will be able to hear spectators talking (default: true)
-- `voiceban [player]` - Bans a player from voice chat. Banned players cannot be heard by anyone.
-- `voiceunban [player]` - Unbans a player from voice chat.
-- `voicebanlist` - Lists all players currently voice banned.
+### Voice distances
+
+- **`/rpvc shout [distance]`** — Sets shout distance in blocks (default: 25)
+- **`/rpvc talk [distance]`** — Sets talk distance in blocks (default: 15)
+- **`/rpvc whisper [distance]`** — Sets whisper distance in blocks (default: 5)
+- **`/rpvc reset`** — Resets audio distances to default settings
+- **`/rpvc info`** — Displays current audio distances and states of toggles
+
+### Toggles
+
+- **`/rpvc forcenametags [true/false]`** — Forces name tag rendering when people are talking (default: true). If name tags are on at all times, this setting has no effect.
+- **`/rpvc encodeaudio [true/false]`** — Enables or disables audio encoding (default: true). **Warning:** Disabling this will drastically increase bandwidth usage. Encoding reduces bandwidth but may affect quality or create artifacts.
+- **`/rpvc hearspectators [true/false]`** — Whether players that are not in spectator gamemode can hear spectators talking (default: true). If false, only spectators hear other spectators.
+
+### Voice bans
+
+- **`/rpvc voiceban [player]`** — Bans a player from voice chat. Banned players cannot be heard by anyone.
+- **`/rpvc voiceunban [player]`** — Unbans a player from voice chat.
+- **`/rpvc voicebanlist`** — Lists all players currently voice banned.
+
+### Announcements
+
+- **`/rpvc announce Title | Message | [duration] | [glass]`** — Displays an announcement to all connected players.
+  - **Title** and **Message** are required; use `|` as separator.
+  - **Duration** (optional): display time in seconds (default: 5).
+  - **glass** (optional): use a semi-transparent background instead of the solid one.
+  - Example: `/rpvc announce Server Restart | Save in 5 minutes | 10 | glass`
 
 ---
 
