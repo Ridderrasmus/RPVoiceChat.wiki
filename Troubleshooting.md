@@ -77,14 +77,10 @@ Check here : https://github.com/Ridderrasmus/RPVoiceChat/wiki/Installation#macos
 
 #### Why This Happens
 
-macOS requires applications to request microphone access explicitly. Since RPVoiceChat is a mod and cannot modify Vintage Story's `Info.plist` file (which would contain the `NSMicrophoneUsageDescription` key), the permission request may not be triggered automatically.
-
-Launching through Terminal works because Terminal already has microphone permissions, and child processes inherit these permissions.
+MacOS requires applications to request microphone access explicitly. Since RPVoiceChat is a mod and cannot modify Vintage Story's `Info.plist` file (which would contain the `NSMicrophoneUsageDescription` key), you need to define it yourself.
 
 ### Additional Notes
 
-- This workaround should continue to work with future mod updates until Apple changes how permissions work
-- You can create a shortcut to the Terminal command for easier access
 - If you previously denied microphone access, you'll need to reset it in System Settings
 
 ## Audio Quality Issues
