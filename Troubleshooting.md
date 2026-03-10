@@ -71,26 +71,7 @@ Before diving into specific issues, try these quick fixes:
 
 **Solutions**:
 
-#### Solution 1: Grant Permissions Manually
-
-1. Open **System Settings** (Apple menu → System Settings)
-2. Go to **Privacy & Security**
-3. Select **Microphone** from the list
-4. Enable the toggle for **Vintage Story**
-
-If Vintage Story doesn't appear in the list, you may need to launch the game at least once and attempt to use the microphone.
-
-#### Solution 2: Launch via Terminal (Workaround)
-
-If Solution 1 doesn't work, you can launch the game through Terminal, which already has microphone permissions:
-
-1. **Right-click** on the Vintage Story application
-2. Select **Show Package Contents**
-3. Navigate to the game files
-4. Find the Terminal command (looks like a terminal icon, may be named "Vintagestory")
-5. **Run the Terminal command** to launch the game
-6. When macOS asks for microphone permission for Terminal, click **Allow**
-7. The game will inherit Terminal's microphone permissions
+Check here : https://github.com/Ridderrasmus/RPVoiceChat/wiki/Installation#macos-microphone-detection
 
 **Note**: You may need to check your desktop for the permission popup, as it might not appear in front of the game window.
 
