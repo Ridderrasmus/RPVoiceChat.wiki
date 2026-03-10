@@ -121,14 +121,17 @@ When you first launch RPVoiceChat, you'll be guided through:
 
 ### MacOS microphone detection
 
+Vintage Story MacOS version is not built by [Anego Studios](https://anegostudios.com/) to allow microphone usage. You must edit the app.
+
 1. Open applications in finder, right click vintagestory and show package contents.
-<img width="3208" height="928" alt="Screenshot_2026-03-09_at_3 41 01_PM" src="https://github.com/user-attachments/assets/a152a7d9-afd5-4e95-836a-656433e13fd4" />
+<img alt="Screenshot_2026-03-09_at_3 41 01_PM" src="https://github.com/user-attachments/assets/a152a7d9-afd5-4e95-836a-656433e13fd4" />
 2. Modify Info.plist in a text editor adding these lines and save (lines use tab indentation):
 `<key>NSMicrophoneUsageDescription</key>`
 `<string>This app needs access to the microphone to record audio.</string> `
-<img width="842" height="585" alt="Screenshot_2026-03-09_at_3 44 53_PM" src="https://github.com/user-attachments/assets/c76b4cd3-edc0-4f10-882e-fd97169d3c4d" />
+<img alt="Screenshot_2026-03-09_at_3 44 53_PM" src="https://github.com/user-attachments/assets/c76b4cd3-edc0-4f10-882e-fd97169d3c4d" />
 3. Relaunch Vintage Story and load RPVoiceChat ingame, MacOS will request microphone permissions. Your microphone should now work.
 
+**BEWARE**: you must do this each time you install **OR UPDATE** your Vintage Story app.
 
 ## Verification
 
