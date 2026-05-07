@@ -441,8 +441,6 @@ In addition to configurations in the JSON file, you can use the `/rpvc [command]
 
 ### Toggles
 
-### Toggles
-
 - **`/rpvc playerNametagTargetedOnly [true/false]`** — Sets the default player nametag mode (default: `true`).  
   - `true`: nametags are only visible while targeting a player  
   - `false`: nametags are always visible
