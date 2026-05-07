@@ -379,6 +379,45 @@ These settings control the audible distance of each type of sound-emitting objec
 }
 ```
 
+### `TelephoneAudibleDistance`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `2`  
+**Valid Range:** `1` to `1000`  
+**Description:** Maximum audible distance of a telephone endpoint in blocks.
+
+**Example:**
+
+{
+  "TelephoneAudibleDistance": 2
+}
+
+### `SpeakerAudibleDistance`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `30`  
+**Valid Range:** `1` to `1000`  
+**Description:** Maximum audible distance of a wired speaker in blocks.
+
+**Example:**
+
+{
+  "SpeakerAudibleDistance": 30
+}
+
+### `NametagFallbackRenderRange`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `99`  
+**Valid Range:** `1` to `1000`  
+**Description:** Fallback nametag render distance used when `/rpvc useNametagDynamicRange` is disabled.
+
+**Example:**
+
+{
+  "NametagFallbackRenderRange": 99
+}
+
 ## Complete Configuration Example
 
 Here is an example of a complete `rpvoicechat-server.json` file with all default values:
@@ -409,7 +448,10 @@ Here is an example of a complete `rpvoicechat-server.json` file with all default
   "WarhornAudibleDistance": 128,
   "CarillonbellAudibleDistance": 256,
   "ChurchbellAudibleDistance": 832,
-  "MegaphoneAudibleDistance": 125
+  "MegaphoneAudibleDistance": 125,
+  "TelephoneAudibleDistance": 2,
+  "SpeakerAudibleDistance": 30,
+  "NametagFallbackRenderRange": 99
 }
 ```
 
