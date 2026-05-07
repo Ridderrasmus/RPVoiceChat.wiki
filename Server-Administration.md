@@ -387,10 +387,11 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Maximum audible distance of a telephone endpoint in blocks.
 
 **Example:**
-
+```json
 {
   "TelephoneAudibleDistance": 2
 }
+```
 
 ### `SpeakerAudibleDistance`
 
@@ -400,10 +401,11 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Maximum audible distance of a wired speaker in blocks.
 
 **Example:**
-
+```json
 {
   "SpeakerAudibleDistance": 30
 }
+```
 
 ### `NametagFallbackRenderRange`
 
@@ -413,10 +415,11 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Fallback nametag render distance used when `/rpvc useNametagDynamicRange` is disabled.
 
 **Example:**
-
+```json
 {
   "NametagFallbackRenderRange": 99
 }
+```
 
 ## Complete Configuration Example
 
