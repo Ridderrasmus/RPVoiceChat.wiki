@@ -10,6 +10,10 @@ This page documents all available server configurations for RPVoiceChat. The con
 - [Codec Settings](#codec-settings)
 - [Communication Systems](#communication-systems)
 - [Sound Emitting Objects Range](#sound-emitting-objects-range)
+- [Complete Configuration Example](#complete-configuration-example)
+- [Configuration Validation](#configuration-validation)
+- [Important Notes](#important-notes)
+- [In-Game Configuration Commands](#in-game-configuration-commands)
 
 ## Network Settings
 
