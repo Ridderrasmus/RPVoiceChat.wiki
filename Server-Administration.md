@@ -104,16 +104,16 @@ This page documents all available server configurations for RPVoiceChat. The con
 }
 ```
 
-### `TelegraphContent`
+### `TechnologyContent`
 
 **Type:** `bool`  
 **Default Value:** `true`  
-**Description:** Enables or disables the telegraph system. If disabled, telegraph keys, wires, insulators, and printers will not be available.
+**Description:** Enables or disables RPVoiceChat technology content (telegraph system and related communication devices).
 
 **Example:**
 ```json
 {
-  "TelegraphContent": true
+  "TechnologyContent": true
 }
 ```
 
