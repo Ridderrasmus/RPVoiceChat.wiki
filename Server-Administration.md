@@ -441,15 +441,25 @@ In addition to configurations in the JSON file, you can use the `/rpvc [command]
 
 ### Toggles
 
-- **`/rpvc forcenametags [true/false]`** — Forces name tag rendering when people are talking (default: true). If name tags are on at all times, this setting has no effect.
-- **`/rpvc encodeaudio [true/false]`** — Enables or disables audio encoding (default: true). **Warning:** Disabling this will drastically increase bandwidth usage. Encoding reduces bandwidth but may affect quality or create artifacts.
-- **`/rpvc hearspectators [true/false]`** — Whether players that are not in spectator gamemode can hear spectators talking (default: true). If false, only spectators hear other spectators.
+### Toggles
+
+- **`/rpvc playerNametagTargetedOnly [true/false]`** — Sets the default player nametag mode (default: `true`).  
+  - `true`: nametags are only visible while targeting a player  
+  - `false`: nametags are always visible
+- **`/rpvc forceSpeakerNametag [true/false]`** — Toggles whether speaking players are revealed by nametags (default: `true`). This is mostly useful when `playerNametagTargetedOnly` is enabled; if nametags are always visible, it has no practical effect.
+- **`/rpvc useNametagDynamicRange [true/false]`** — Toggles nametag render distance behavior (default: `true`).  
+  - `true`: nametag distance follows `/rpvc whisper`, `/rpvc talk`, and `/rpvc shout`  
+  - `false`: uses RPVoiceChat fallback render range (`99` blocks by default)
+- **`/rpvc encodeAudio [true/false]`** — Enables or disables audio encoding (default: `true`). **Warning:** Disabling this will drastically increase bandwidth usage. Encoding reduces bandwidth but may affect quality or create artifacts.
+- **`/rpvc hearSpectators [true/false]`** — Whether non-spectator players can hear spectators (default: `true`). If `false`, only spectators hear other spectators.
+
+**Note:** Nametag toggle changes are synchronized to connected clients and apply immediately in-game.
 
 ### Voice bans
 
-- **`/rpvc voiceban [player]`** — Bans a player from voice chat. Banned players cannot be heard by anyone.
-- **`/rpvc voiceunban [player]`** — Unbans a player from voice chat.
-- **`/rpvc voicebanlist`** — Lists all players currently voice banned.
+- **`/rpvc voiceBan [player]`** — Bans a player from voice chat. Banned players cannot be heard by anyone.
+- **`/rpvc voiceUnban [player]`** — Unbans a player from voice chat.
+- **`/rpvc voiceBanList`** — Lists all players currently voice banned.
 
 ### Announcements
 
