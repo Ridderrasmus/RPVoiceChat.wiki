@@ -24,6 +24,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Port used for voice communication networking. Make sure this port is open in your firewall and configured for port forwarding if necessary.
 
 **Example:**
+
 ```json
 {
   "ServerPort": 52525
@@ -37,6 +38,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** IP address for clients to connect to. Leave this value as `null` for normal use. Only set an IP address if you are playing through LAN, in which case use your private network address (e.g., `"192.168.1.100"`).
 
 **Example:**
+
 ```json
 {
   "ServerIP": null
@@ -44,6 +46,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 ```
 
 **For LAN network:**
+
 ```json
 {
   "ServerIP": "192.168.1.100"
@@ -57,6 +60,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Can be used to enable UDP and CustomTCP transports. As of v2.3.4, NativeTCP is unaffected by lag so there is little to no benefits from running custom servers. It is recommended to leave this value as `false`.
 
 **Example:**
+
 ```json
 {
   "UseCustomNetworkServers": false
@@ -70,6 +74,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Determines whether the mod should skip port forwarding with UPnP and assume that ports are open. **Setting this to true means that you take full responsibility for opening ports and if they are not open, the mod will work incorrectly.**
 
 **Example:**
+
 ```json
 {
   "ManualPortForwarding": false
@@ -83,6 +88,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Maximum number of connection attempts a client can make before giving up.
 
 **Example:**
+
 ```json
 {
   "MaxConnectionAttempts": 5
@@ -98,6 +104,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Enables or disables additional modded content (bells, horns, etc.). If disabled, only basic voice chat features are available.
 
 **Example:**
+
 ```json
 {
   "AdditionalContent": true
@@ -108,9 +115,10 @@ This page documents all available server configurations for RPVoiceChat. The con
 
 **Type:** `bool`  
 **Default Value:** `true`  
-**Description:** Enables or disables RPVoiceChat technology content (telegraph system and related communication devices).
+**Description:** Enables or disables RPVoiceChat technology content (telegraph, telephone, radio, speakers, and related communication devices). Older configs may still use `TelegraphContent`; it is kept as a backward-compatible alias and maps to this setting.
 
 **Example:**
+
 ```json
 {
   "TechnologyContent": true
@@ -127,6 +135,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Maximum audio gain applied to audio signals. Higher values increase the maximum volume but may cause distortion. Values that are too high can damage players' ears.
 
 **Example:**
+
 ```json
 {
   "MaxAudioGain": 2.0
@@ -141,9 +150,25 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Maximum volume limit for all sounds. This value helps protect players from overly loud sounds. A value of `1.0` means no limitation, while `0.8` limits volume to 80% of maximum.
 
 **Example:**
+
 ```json
 {
   "MaxVolumeLimit": 0.8
+}
+```
+
+### `GridCellSizeBlocks`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `64`  
+**Valid Range:** `8` to `512` (must be a power of two)  
+**Description:** Cell size used by the server voice routing grid when finding nearby listeners. Larger values reduce grid overhead but make proximity queries coarser; smaller values are more precise but cost more CPU. Non-power-of-two values are rounded up to the next valid power of two.
+
+**Example:**
+
+```json
+{
+  "GridCellSizeBlocks": 64
 }
 ```
 
@@ -157,6 +182,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Bitrate used for normal voice communication. Higher bitrates improve audio quality but increase bandwidth usage. The bitrate is specified in bits per second (multiply by 1024 to get kilobits per second).
 
 **Example:**
+
 ```json
 {
   "NormalBitrate": 40960
@@ -173,6 +199,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Bitrate used for broadcast transmissions. Generally lower than normal bitrate to save bandwidth when broadcasting to multiple players.
 
 **Example:**
+
 ```json
 {
   "BroadcastBitrate": 16384
@@ -191,6 +218,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Maximum distance in blocks between two telegraph nodes for them to be connected. Increasing this value allows connections over longer distances.
 
 **Example:**
+
 ```json
 {
   "TelegraphMaxConnectionDistance": 20
@@ -205,6 +233,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Maximum number of connections a telegraph node can have. This limits network complexity and helps maintain performance.
 
 **Example:**
+
 ```json
 {
   "TelegraphMaxConnectionsPerNode": 4
@@ -219,6 +248,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Maximum length of a telegraph message in characters. Longer messages are automatically truncated.
 
 **Example:**
+
 ```json
 {
   "TelegraphMaxMessageLength": 100
@@ -232,6 +262,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Minimum delay between two telegraph key presses in milliseconds. This delay prevents spam and allows better message readability.
 
 **Example:**
+
 ```json
 {
   "TelegraphMinDelayBetweenKeysMs": 200
@@ -245,6 +276,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Enables "hardcore morse mode" for the telegraph system. When enabled, Latin characters are still used for sending and receiving on the network, but the GUI and printed messages display only morse code characters (`.` and `-`) instead of letters. This adds a level of realism and difficulty to the telegraph system.
 
 **Example:**
+
 ```json
 {
   "TelegraphGenuineMorseCharacters": false
@@ -261,6 +293,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Delay in seconds before a received telegraph message is automatically deleted. If a printer is connected, the message will be printed before deletion.
 
 **Example:**
+
 ```json
 {
   "TelegraphMessageDeletionDelaySeconds": 10
@@ -275,9 +308,205 @@ This page documents all available server configurations for RPVoiceChat. The con
 **Description:** Cooldown time in seconds between two bell rings. This prevents spam ringing and adds realism to the system.
 
 **Example:**
+
 ```json
 {
   "BellRingCooldownSeconds": 1.5
+}
+```
+
+### `TelegraphNetworkMinPowerPercent`
+
+**Type:** `int` (percent)  
+**Default Value:** `10`  
+**Valid Range:** `0` to `100`  
+**Description:** Minimum mechanical power (as a percentage) required for telegraph networks to operate.
+
+**Example:**
+
+```json
+{
+  "TelegraphNetworkMinPowerPercent": 10
+}
+```
+
+### `TelegraphNetworkMaxEndpoints`
+
+**Type:** `int`  
+**Default Value:** `8`  
+**Valid Range:** `1` to `256`  
+**Description:** Maximum number of endpoints allowed on a single telegraph network component.
+
+**Example:**
+
+```json
+{
+  "TelegraphNetworkMaxEndpoints": 8
+}
+```
+
+### `TelephoneNetworkMinPowerPercent`
+
+**Type:** `int` (percent)  
+**Default Value:** `25`  
+**Valid Range:** `0` to `100`  
+**Description:** Minimum mechanical power (as a percentage) required for telephone networks to operate.
+
+**Example:**
+
+```json
+{
+  "TelephoneNetworkMinPowerPercent": 25
+}
+```
+
+### `TelephoneNetworkMaxEndpoints`
+
+**Type:** `int`  
+**Default Value:** `16`  
+**Valid Range:** `1` to `256`  
+**Description:** Maximum number of endpoints allowed on a single telephone network component.
+
+**Example:**
+
+```json
+{
+  "TelephoneNetworkMaxEndpoints": 16
+}
+```
+
+### `TelephoneBroadcastMaxSpeakers`
+
+**Type:** `int`  
+**Default Value:** `8`  
+**Valid Range:** `1` to `64`  
+**Description:** Maximum number of wired speakers that can receive a telephone PA-style broadcast from one handset on the same wired graph.
+
+**Example:**
+
+```json
+{
+  "TelephoneBroadcastMaxSpeakers": 8
+}
+```
+
+### `RadioNetworkMinPowerPercent`
+
+**Type:** `int` (percent)  
+**Default Value:** `50`  
+**Valid Range:** `0` to `100`  
+**Description:** Minimum mechanical power (as a percentage) required for radio transmitters to go on air / transmit RF.
+
+**Example:**
+
+```json
+{
+  "RadioNetworkMinPowerPercent": 50
+}
+```
+
+### `RadioNetworkMaxEndpoints`
+
+**Type:** `int`  
+**Default Value:** `16`  
+**Valid Range:** `1` to `256`  
+**Description:** Maximum number of endpoints allowed on a single radio network component.
+
+**Example:**
+
+```json
+{
+  "RadioNetworkMaxEndpoints": 16
+}
+```
+
+### `RadioEmitterBaseRangeBlocks`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `100`  
+**Valid Range:** `1` to `10000`  
+**Description:** Base wireless transmission range of a powered radio emitter before antenna bonuses are applied.
+
+**Example:**
+
+```json
+{
+  "RadioEmitterBaseRangeBlocks": 100
+}
+```
+
+### `RadioAntennaPartRangeBonusBlocks`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `50`  
+**Valid Range:** `0` to `10000`  
+**Description:** Extra wireless range added per antenna segment stacked on a radio emitter. Effective range is roughly `RadioEmitterBaseRangeBlocks + (antennaPartCount x RadioAntennaPartRangeBonusBlocks)`.
+
+**Example:**
+
+```json
+{
+  "RadioAntennaPartRangeBonusBlocks": 50
+}
+```
+
+### `RadioMicrophoneCaptureDistance`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `2`  
+**Valid Range:** `1` to `1000`  
+**Description:** Capture / interaction distance related to radio microphone usage.
+
+**Example:**
+
+```json
+{
+  "RadioMicrophoneCaptureDistance": 2
+}
+```
+
+### `RadioTalkieRangeBlocks`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `32`  
+**Valid Range:** `1` to `1000`  
+**Description:** Wireless range of the handheld radio talkie.
+
+**Example:**
+
+```json
+{
+  "RadioTalkieRangeBlocks": 32
+}
+```
+
+### `RadioReceiverRangeBlocks`
+
+**Type:** `int` (in blocks)  
+**Default Value:** `64`  
+**Valid Range:** `1` to `10000`  
+**Description:** Local audible / playback range around a tuned radio receiver when it receives an RF program.
+
+**Example:**
+
+```json
+{
+  "RadioReceiverRangeBlocks": 64
+}
+```
+
+### `RadioReceiverMaxWiredSpeakers`
+
+**Type:** `int`  
+**Default Value:** `4`  
+**Valid Range:** `1` to `64`  
+**Description:** Maximum number of wired speakers that can be connected to a radio receiver for local playback expansion.
+
+**Example:**
+
+```json
+{
+  "RadioReceiverMaxWiredSpeakers": 4
 }
 ```
 
@@ -293,6 +522,7 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Maximum audible distance of a handbell in blocks.
 
 **Example:**
+
 ```json
 {
   "HandbellAudibleDistance": 16
@@ -307,6 +537,7 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Maximum audible distance of a callbell in blocks.
 
 **Example:**
+
 ```json
 {
   "CallbellAudibleDistance": 16
@@ -321,6 +552,7 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Maximum audible distance of a royal horn in blocks.
 
 **Example:**
+
 ```json
 {
   "RoyalhornAudibleDistance": 72
@@ -335,6 +567,7 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Maximum audible distance of a warhorn in blocks.
 
 **Example:**
+
 ```json
 {
   "WarhornAudibleDistance": 128
@@ -349,6 +582,7 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Maximum audible distance of a carillon bell in blocks.
 
 **Example:**
+
 ```json
 {
   "CarillonbellAudibleDistance": 256
@@ -363,6 +597,7 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Maximum audible distance of a church bell in blocks. This is the largest range of all sound-emitting objects.
 
 **Example:**
+
 ```json
 {
   "ChurchbellAudibleDistance": 832
@@ -377,6 +612,7 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Maximum audible distance of a megaphone in blocks.
 
 **Example:**
+
 ```json
 {
   "MegaphoneAudibleDistance": 125
@@ -391,6 +627,7 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Maximum audible distance of a telephone endpoint in blocks.
 
 **Example:**
+
 ```json
 {
   "TelephoneAudibleDistance": 2
@@ -405,6 +642,7 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Maximum audible distance of a wired speaker in blocks.
 
 **Example:**
+
 ```json
 {
   "SpeakerAudibleDistance": 30
@@ -419,6 +657,7 @@ These settings control the audible distance of each type of sound-emitting objec
 **Description:** Fallback nametag render distance used when `/rpvc useNametagDynamicRange` is disabled.
 
 **Example:**
+
 ```json
 {
   "NametagFallbackRenderRange": 99
@@ -437,9 +676,10 @@ Here is an example of a complete `rpvoicechat-server.json` file with all default
   "ManualPortForwarding": false,
   "MaxConnectionAttempts": 5,
   "AdditionalContent": true,
-  "TelegraphContent": true,
+  "TechnologyContent": true,
   "MaxAudioGain": 2.0,
   "MaxVolumeLimit": 0.8,
+  "GridCellSizeBlocks": 64,
   "NormalBitrate": 40960,
   "BroadcastBitrate": 16384,
   "TelegraphMaxConnectionDistance": 20,
@@ -449,6 +689,19 @@ Here is an example of a complete `rpvoicechat-server.json` file with all default
   "BellRingCooldownSeconds": 1.5,
   "TelegraphGenuineMorseCharacters": false,
   "TelegraphMessageDeletionDelaySeconds": 10,
+  "TelegraphNetworkMinPowerPercent": 10,
+  "TelegraphNetworkMaxEndpoints": 8,
+  "TelephoneNetworkMinPowerPercent": 25,
+  "TelephoneNetworkMaxEndpoints": 16,
+  "TelephoneBroadcastMaxSpeakers": 8,
+  "RadioNetworkMinPowerPercent": 50,
+  "RadioNetworkMaxEndpoints": 16,
+  "RadioEmitterBaseRangeBlocks": 100,
+  "RadioAntennaPartRangeBonusBlocks": 50,
+  "RadioMicrophoneCaptureDistance": 2,
+  "RadioTalkieRangeBlocks": 32,
+  "RadioReceiverRangeBlocks": 64,
+  "RadioReceiverMaxWiredSpeakers": 4,
   "HandbellAudibleDistance": 16,
   "CallbellAudibleDistance": 16,
   "RoyalhornAudibleDistance": 72,
@@ -464,17 +717,16 @@ Here is an example of a complete `rpvoicechat-server.json` file with all default
 
 ## Configuration Validation
 
-The mod automatically validates all configuration values on startup. If a value is outside its valid range, it will be automatically reset to its default value and a warning will be logged in the server logs.
+The mod automatically validates all configuration values on startup. If a value is outside its valid range, it will be automatically reset to its default value and a warning will be logged in the server logs. `GridCellSizeBlocks` must also be a power of two; otherwise it is adjusted to the next valid value.
 
 ## Important Notes
 
 - **Configuration Changes**: After modifying the `rpvoicechat-server.json` file, you must restart the server for changes to take effect.
-
-- **Port Forwarding**: If you are using a dedicated server, make sure the port defined in `ServerPort` is open in your firewall and configured for port forwarding on your router.
-
+- **Port Forwarding**: If you are using a dedicated server, make sure the port defined in `ServerPort` is open in your firewall and configured for port forwarding on your router. This mainly matters when `UseCustomNetworkServers` is `true`.
 - **Performance**: Bitrate settings (`NormalBitrate` and `BroadcastBitrate`) directly affect bandwidth usage. Higher values improve quality but increase bandwidth consumption.
-
 - **Hardcore Morse Mode**: The `TelegraphGenuineMorseCharacters` setting adds a level of realism to the telegraph system but can make communication more difficult for players who don't know morse code.
+- **Radio HLS / FFmpeg**: Mixing-console HLS playback is decoded on the **server**. FFmpeg is resolved in this order: bundled binary in `Lib/ffmpeg/{win|linux|osx}/`, auto-download cache in `Lib/ffmpeg/auto/`, then system `PATH`. Dedicated servers need outbound internet (for auto-download and/or the HLS URL) and write access to the mod folder unless FFmpeg is already available.
+- **Legacy alias**: `TelegraphContent` still works in old config files and maps to `TechnologyContent`. Prefer `TechnologyContent` in new configs.
 
 ## In-Game Configuration Commands
 
@@ -482,35 +734,35 @@ In addition to configurations in the JSON file, you can use the `/rpvc [command]
 
 ### Voice distances
 
-- **`/rpvc shout [distance]`** — Sets shout distance in blocks (default: 25)
-- **`/rpvc talk [distance]`** — Sets talk distance in blocks (default: 15)
-- **`/rpvc whisper [distance]`** — Sets whisper distance in blocks (default: 5)
-- **`/rpvc reset`** — Resets audio distances to default settings
-- **`/rpvc info`** — Displays current audio distances and states of toggles
+- **`/rpvc shout [distance]`** - Sets shout distance in blocks (default: 25)
+- **`/rpvc talk [distance]`** - Sets talk distance in blocks (default: 15)
+- **`/rpvc whisper [distance]`** - Sets whisper distance in blocks (default: 5)
+- **`/rpvc reset`** - Resets audio distances to default settings
+- **`/rpvc info`** - Displays current audio distances and states of toggles
 
 ### Toggles
 
-- **`/rpvc playerNametagTargetedOnly [true/false]`** — Sets the default player nametag mode (default: `true`).  
-  - `true`: nametags are only visible while targeting a player  
+- **`/rpvc playerNametagTargetedOnly [true/false]`** - Sets the default player nametag mode (default: `true`).
+  - `true`: nametags are only visible while targeting a player
   - `false`: nametags are always visible
-- **`/rpvc forceSpeakerNametag [true/false]`** — Toggles whether speaking players are revealed by nametags (default: `true`). This is mostly useful when `playerNametagTargetedOnly` is enabled; if nametags are always visible, it has no practical effect.
-- **`/rpvc useNametagDynamicRange [true/false]`** — Toggles nametag render distance behavior (default: `true`).  
-  - `true`: nametag distance follows `/rpvc whisper`, `/rpvc talk`, and `/rpvc shout`  
+- **`/rpvc forceSpeakerNametag [true/false]`** - Toggles whether speaking players are revealed by nametags (default: `true`). This is mostly useful when `playerNametagTargetedOnly` is enabled; if nametags are always visible, it has no practical effect.
+- **`/rpvc useNametagDynamicRange [true/false]`** - Toggles nametag render distance behavior (default: `true`).
+  - `true`: nametag distance follows `/rpvc whisper`, `/rpvc talk`, and `/rpvc shout`
   - `false`: uses RPVoiceChat fallback render range (`99` blocks by default)
-- **`/rpvc encodeAudio [true/false]`** — Enables or disables audio encoding (default: `true`). **Warning:** Disabling this will drastically increase bandwidth usage. Encoding reduces bandwidth but may affect quality or create artifacts.
-- **`/rpvc hearSpectators [true/false]`** — Whether non-spectator players can hear spectators (default: `true`). If `false`, only spectators hear other spectators.
+- **`/rpvc encodeAudio [true/false]`** - Enables or disables audio encoding (default: `true`). **Warning:** Disabling this will drastically increase bandwidth usage. Encoding reduces bandwidth but may affect quality or create artifacts.
+- **`/rpvc hearSpectators [true/false]`** - Whether non-spectator players can hear spectators (default: `true`). If `false`, only spectators hear other spectators.
 
 **Note:** Nametag toggle changes are synchronized to connected clients and apply immediately in-game.
 
 ### Voice bans
 
-- **`/rpvc voiceBan [player]`** — Bans a player from voice chat. Banned players cannot be heard by anyone.
-- **`/rpvc voiceUnban [player]`** — Unbans a player from voice chat.
-- **`/rpvc voiceBanList`** — Lists all players currently voice banned.
+- **`/rpvc voiceBan [player]`** - Bans a player from voice chat. Banned players cannot be heard by anyone.
+- **`/rpvc voiceUnban [player]`** - Unbans a player from voice chat.
+- **`/rpvc voiceBanList`** - Lists all players currently voice banned.
 
 ### Announcements
 
-- **`/rpvc announce Title | Message | [duration] | [glass]`** — Displays an announcement to all connected players.
+- **`/rpvc announce Title | Message | [duration] | [glass]`** - Displays an announcement to all connected players.
   - **Title** and **Message** are required; use `|` as separator.
   - **Duration** (optional): display time in seconds (default: 5).
   - **glass** (optional): use a semi-transparent background instead of the solid one.
