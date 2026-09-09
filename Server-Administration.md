@@ -259,7 +259,7 @@ This page documents all available server configurations for RPVoiceChat. The con
 
 **Type:** `int` (in milliseconds)  
 **Default Value:** `200`  
-**Description:** Minimum delay between two telegraph key presses in milliseconds. This delay prevents spam and allows better message readability.
+**Description:** Soft mode only (`TelegraphGenuineMorseCharacters` = `false`). Minimum delay between two Latin telegraph key presses in milliseconds. This delay prevents spam and keeps typed messages readable. Ignored in hardcore Morse mode (hold-input pacing uses `TelegraphMorseKeyThresholdMs` instead).
 
 **Example:**
 
@@ -273,7 +273,12 @@ This page documents all available server configurations for RPVoiceChat. The con
 
 **Type:** `bool`  
 **Default Value:** `false`  
-**Description:** Enables "hardcore morse mode" for the telegraph system. When enabled, Latin characters are still used for sending and receiving on the network, but the GUI and printed messages display only morse code characters (`.` and `-`) instead of letters. This adds a level of realism and difficulty to the telegraph system.
+**Description:** Enables "hardcore Morse mode" for the telegraph system.
+
+- **Soft mode (`false`):** players type Latin letters; anti-spam delay is `TelegraphMinDelayBetweenKeysMs`. Displays and printers show Latin text.
+- **Hardcore mode (`true`):** the sender keys Morse by holding any key — short hold = `.` (dot), long hold = `-` (dash). The threshold is `TelegraphMorseKeyThresholdMs`. After enough silence (~3× that threshold), the current Morse letter is decoded and sent as **one Latin character** on the network. GUIs and printers show Morse (`.` / `-`) instead of letters.
+
+Network packets remain Latin either way; only input and display change in hardcore mode.
 
 **Example:**
 
@@ -283,7 +288,22 @@ This page documents all available server configurations for RPVoiceChat. The con
 }
 ```
 
-**Note:** In this mode, players need to know morse code to decode displayed messages, even though sending/receiving still uses Latin characters.
+**Note:** Players need Morse knowledge to send and read messages in hardcore mode, even though the wire still carries Latin characters.
+
+### `TelegraphMorseKeyThresholdMs`
+
+**Type:** `int` (in milliseconds)  
+**Default Value:** `200`  
+**Valid Range:** `50` to `1000`  
+**Description:** Hardcore Morse only (`TelegraphGenuineMorseCharacters` = `true`). Key-hold duration threshold in milliseconds: press shorter than this value = dot (`.`); longer or equal = dash (`-`). Letter commit uses about **3×** this value of silence after the last key-up. Does not replace `TelegraphMinDelayBetweenKeysMs` in soft mode.
+
+**Example:**
+
+```json
+{
+  "TelegraphMorseKeyThresholdMs": 200
+}
+```
 
 ### `TelegraphMessageDeletionDelaySeconds`
 
@@ -686,6 +706,7 @@ Here is an example of a complete `rpvoicechat-server.json` file with all default
   "TelegraphMaxConnectionsPerNode": 4,
   "TelegraphMaxMessageLength": 100,
   "TelegraphMinDelayBetweenKeysMs": 200,
+  "TelegraphMorseKeyThresholdMs": 200,
   "BellRingCooldownSeconds": 1.5,
   "TelegraphGenuineMorseCharacters": false,
   "TelegraphMessageDeletionDelaySeconds": 10,
@@ -724,7 +745,7 @@ The mod automatically validates all configuration values on startup. If a value 
 - **Configuration Changes**: After modifying the `rpvoicechat-server.json` file, you must restart the server for changes to take effect.
 - **Port Forwarding**: If you are using a dedicated server, make sure the port defined in `ServerPort` is open in your firewall and configured for port forwarding on your router. This mainly matters when `UseCustomNetworkServers` is `true`.
 - **Performance**: Bitrate settings (`NormalBitrate` and `BroadcastBitrate`) directly affect bandwidth usage. Higher values improve quality but increase bandwidth consumption.
-- **Hardcore Morse Mode**: The `TelegraphGenuineMorseCharacters` setting adds a level of realism to the telegraph system but can make communication more difficult for players who don't know morse code.
+- **Hardcore Morse Mode**: With `TelegraphGenuineMorseCharacters` enabled, players hold keys to send dots/dashes (`TelegraphMorseKeyThresholdMs`) and read Morse on displays/printers. Soft mode still uses Latin typing with `TelegraphMinDelayBetweenKeysMs`. The network always carries Latin characters.
 - **Radio HLS / FFmpeg**: Mixing-console HLS playback is decoded on the **server**. FFmpeg is resolved in this order: bundled binary in `Lib/ffmpeg/{win|linux|osx}/`, auto-download cache in `Lib/ffmpeg/auto/`, then system `PATH`. Dedicated servers need outbound internet (for auto-download and/or the HLS URL) and write access to the mod folder unless FFmpeg is already available.
 - **Legacy alias**: `TelegraphContent` still works in old config files and maps to `TechnologyContent`. Prefer `TechnologyContent` in new configs.
 
