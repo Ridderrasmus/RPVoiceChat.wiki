@@ -488,7 +488,7 @@ Network packets remain Latin either way; only input and display change in hardco
 ### `RadioTalkieRangeBlocks`
 
 **Type:** `int` (in blocks)  
-**Default Value:** `32`  
+**Default Value:** `40`  
 **Valid Range:** `1` to `1000`  
 **Description:** Wireless range of the handheld radio talkie.
 
@@ -496,7 +496,7 @@ Network packets remain Latin either way; only input and display change in hardco
 
 ```json
 {
-  "RadioTalkieRangeBlocks": 32
+  "RadioTalkieRangeBlocks": 40
 }
 ```
 
@@ -720,7 +720,7 @@ Here is an example of a complete `rpvoicechat-server.json` file with all default
   "RadioEmitterBaseRangeBlocks": 100,
   "RadioAntennaPartRangeBonusBlocks": 50,
   "RadioMicrophoneCaptureDistance": 2,
-  "RadioTalkieRangeBlocks": 32,
+  "RadioTalkieRangeBlocks": 40,
   "RadioReceiverRangeBlocks": 64,
   "RadioReceiverMaxWiredSpeakers": 4,
   "HandbellAudibleDistance": 16,
