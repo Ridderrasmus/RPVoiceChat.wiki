@@ -156,6 +156,11 @@ RPVoiceChat provides realistic 3D audio positioning:
 - **Speaking Indicators**: See who is currently talking
 - **Mute Status**: Visual indicators for muted players
 
+#### Voice Group Display
+- **Group Name**: Shows the name of your current voice group.
+- **Member List**: Shows group members, including offline members.
+- **Speaking Indicators**: Highlights members and displays **Speaking** while they are transmitting or their voice is playing.
+- **HUD Setting**: Follows **Toggle mod HUD** in the Interface tab. Hiding the HUD does not leave your group or stop group voice communication.
 
 #### Audio Meters
 - **Input Level**: Shows your microphone input level and amplitude
