@@ -19,6 +19,7 @@ When you first launch RPVoiceChat, you'll be guided through the setup process:
 - **`CAPS LOCK`** - Push-to-talk (hold to speak)
 - **`Shift + Tab`** - Cycle through voice levels (whisper → normal → shout)
 - **`N`** - Toggle mute/unmute
+- **`Ctrl + G`** - Open voice groups window
 
 ## Voice Communication
 
@@ -55,6 +56,41 @@ RPVoiceChat features three distinct voice levels with different ranges:
 - **How it works**: Automatically transmits when you speak above threshold
 - **Advantages**: Hands-free operation, natural conversation
 - **Best for**: Quiet environments, casual gameplay
+
+### Voice Groups
+
+Voice groups let you talk with other members at any distance.
+
+- Voice groups must be enabled by an admin or op. They are disabled by default.
+- Nearby members of the same groups audio comes through as proximity chat but while out of audible range of others you can hear them with no positional audio.
+- You can be in one group at a time. Membership stays between connection and disconnect of the server.
+
+**Note:** Players outside your group can still hear you when they are within your normal voice range. An invite-only group restricts who can join; it does not prevent nearby players from hearing your voice
+
+#### Opening the Voice Groups Window
+
+1. Press **`Ctrl + G`** to open the window or open it through the mod configuration menu with **`;`**.
+2. Use the tabs to manage your group:
+   - **My group**: View members, the group owner, and online status.
+   - **Find a group**: Create a group or browse existing groups.
+   - **Invitations**: Accept or decline invitations.
+
+**Tip:** Use **Refresh** if you are waiting for information from the server. Keybinds can be changed in Vintage Story's control settings.
+
+#### Invitations and Group Management
+
+The group owner can manage membership from **My group**:
+
+- **Invite player**: Select an online player and send an invitation.
+- **Open → Invite-only**: Restrict joining to invited players.
+- **Invite-only → Open**: Allow players to join without an invitation.
+- **Remove**: Remove another member from the group.
+- **Delete group**: Delete the group and remove all members after confirmation.
+
+Invited players receive a chat notification. Open **Invitations** and choose **Accept** or **Decline** within **100 seconds**. Accepting an invitation to another group leaves your current group.
+
+Any member can choose **Leave group**. If the owner leaves, ownership passes to another member. If the last member leaves, the group is deleted. Disconnecting from the server does not count as leaving the group.
+
 
 ### Audio Quality Settings
 
@@ -119,6 +155,7 @@ RPVoiceChat provides realistic 3D audio positioning:
 #### Player Status
 - **Speaking Indicators**: See who is currently talking
 - **Mute Status**: Visual indicators for muted players
+
 
 #### Audio Meters
 - **Input Level**: Shows your microphone input level and amplitude
