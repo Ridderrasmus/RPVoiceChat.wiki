@@ -125,6 +125,22 @@ This page documents all available server configurations for RPVoiceChat. The con
 }
 ```
 
+### `VoiceGroupsEnabled`
+
+**Type:** `bool`  
+**Default Value:** `false`  
+**Description:** Enables or disables voice groups. When enabled, players can create or join groups and hear other members at any distance. Normal proximity voice chat remains available, and nearby players outside the group can still hear the speaker. Voice groups can be enabled independently of `AdditionalContent` and `TechnologyContent`.
+
+**Example:**
+
+```json
+{
+  "VoiceGroupsEnabled": true
+}
+```
+
+**Note:** Disabling voice groups stops group commands and group voice delivery. Saved groups and memberships are kept and become available again when the feature is enabled.
+
 ## Audio Performance Settings
 
 ### `MaxAudioGain`
@@ -697,6 +713,7 @@ Here is an example of a complete `rpvoicechat-server.json` file with all default
   "MaxConnectionAttempts": 5,
   "AdditionalContent": true,
   "TechnologyContent": true,
+  "VoiceGroupsEnabled": false,
   "MaxAudioGain": 2.0,
   "MaxVolumeLimit": 0.8,
   "GridCellSizeBlocks": 64,
@@ -774,6 +791,21 @@ In addition to configurations in the JSON file, you can use the `/rpvc [command]
 - **`/rpvc hearSpectators [true/false]`** - Whether non-spectator players can hear spectators (default: `true`). If `false`, only spectators hear other spectators.
 
 **Note:** Nametag toggle changes are synchronized to connected clients and apply immediately in-game.
+
+### Voice groups
+
+Voice groups are disabled by default. Administrators with the `controlserver` privilege can enable or disable them while the server is running:
+
+- **`/rpvc voicegroups true`** - Enable voice groups.
+- **`/rpvc voicegroups false`** - Disable voice groups.
+
+These changes apply immediately and are saved to `ModConfig/RPVoiceChat/rpvoicechat-server.json`. Editing the JSON file directly requires a server restart.
+
+Administrators can also use the voice groups window:
+
+1. Press **`Ctrl + G`**, or open **`;`** → **Voice groups** → **Manage voice groups**.
+2. If groups are disabled, click **Enable voice groups on server**.
+3. To disable them, open **Find a group** and click **Disable voice groups on server**, then confirm.
 
 ### Voice bans
 
